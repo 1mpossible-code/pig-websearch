@@ -1,4 +1,4 @@
-# Pigpen Websearch — personal fork
+# Pigpen Websearch for PiG
 
 Based on [@pi-in-go/pigpen-websearch 0.1.2](https://www.npmjs.com/package/@pi-in-go/pigpen-websearch/v/0.1.2). This fork adds an explicit `codex` search provider (requires a signed-in Codex CLI that returns structured sources) and local PDF text extraction via `pdftotext` for supported fetched PDFs. Codex is never selected by `auto` or `all`. The upstream port's credits and fixtures are preserved.
 
@@ -23,11 +23,13 @@ upstream test is a *named skipped test* with a reason; see [`port/PORT.md`](port
 
 ## Install
 
-Remove any existing package that registers the same web tools before installing this fork. Private GitHub access and a Go toolchain are required.
+Requires PiG and Go 1.26 or newer. **What it replaces:** The overlapping web tools from `pi-web-access` or Pigpen Websearch. Remove any package that registers the same tools before installing this fork. This is a partial port, not a drop-in replacement for all upstream features; check the compatibility notes below.
 
 ```sh
 pig install git:https://github.com/1mpossible-code/pig-websearch.git
 ```
+
+Restart PiG. `/search` opens retained research results. The optional Codex provider requires a signed-in Codex CLI, and local PDF text extraction requires `pdftotext`. To uninstall, use `pig remove` with the same Git URL.
 
 To check a checkout:
 
@@ -94,7 +96,7 @@ Registration gates: each tool has `"tools": { "<tool>": { "enabled": false } }` 
 command has `"commands": { "<command>": { "enabled": false } }`; a disabled tool or command is
 neither registered nor advertised.
 
-Pi restart is required for tool and command registration changes (the host reads registrations once at startup).
+Restart PiG after changing tool or command registration; the host reads those settings at startup.
 
 `toolNames` can opt into alternate public tool names; the names are validated (pattern,
 uniqueness, and `web_enable` is reserved for the loader).
