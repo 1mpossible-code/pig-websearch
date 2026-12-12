@@ -1,0 +1,33 @@
+{
+  "name": "pig-websearch",
+  "version": "0.1.2",
+  "description": "Personal Pigpen Websearch fork with opt-in Codex CLI search and local PDF extraction.",
+  "keywords": [
+    "pig-package",
+    "web-search",
+    "fetch",
+    "research",
+    "extension",
+    "pigpen"
+  ],
+  "license": "MIT",
+  "author": "Michael Kinsy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1mpossible-code/pig-websearch.git"
+  },
+  "files": [
+    "extensions",
+    "port",
+    "README.md",
+    "LICENSE",
+    "CREDITS.md",
+    "provenance.json"
+  ],
+  "pi": {
+    "extensions": [
+      "extensions/websearch"
+    ]
+  },
+  "private": true
+}
